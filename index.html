@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gobernanza y Seguridad de la Información - Rafael Martín González Mojica</title>
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #2563eb;
+            --accent-color: #3b82f6;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Calibri', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            text-align: justify;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            max-height: 70px;
+            width: auto;
+            object-fit: contain;
+            background: white;
+            padding: 5px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0.5rem 0;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        h2.section-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            font-size: 1.5rem;
+            text-align: left;
+        }
+
+        .presentation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .presentation-item {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .presentation-item strong {
+            color: var(--primary-color);
+        }
+
+        /* Estilos para el mapa conceptual en árbol / esquema */
+        .map-container {
+            text-align: left;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+
+        .tree ul {
+            padding-top: 20px; 
+            position: relative;
+            transition: all 0.5s;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tree li {
+            position: relative;
+            padding: 10px 0 0 15px;
+            transition: all 0.5s;
+        }
+
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute; 
+            left: 0;
+            top: 0;
+            border-left: 2px solid var(--secondary-color);
+            width: 15px;
+            height: 28px;
+        }
+
+        .tree li::after {
+            top: 28px;
+            border-top: 2px solid var(--secondary-color);
+            height: 100%;
+        }
+
+        .tree li:last-child::after {
+            display: none;
+        }
+
+        .tree ul ul::before {
+            content: '';
+            position: absolute; 
+            left: -12px; 
+            top: 0; 
+            bottom: 0;
+            border-left: 2px solid var(--secondary-color);
+        }
+
+        .tree li span {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            background: #f8fafc;
+            color: var(--primary-color);
+            font-weight: bold;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .tree li.root-node > span {
+            background: var(--secondary-color);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        /* Banner de Imagen del Mapa Conceptual */
+        .map-banner {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .map-banner img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Botones y Enlaces */
+        .cta-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-blog { background-color: #2563eb; }
+        .btn-whatsapp { background-color: #25d366; }
+        .btn-telegram { background-color: #0088cc; }
+        .btn-discord { background-color: #5865f2; }
+        .btn-service { background-color: #7c3aed; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: var(--primary-color);
+            color: white;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logos-container">
+            <img src="https://osicdec.com/portafolio/oscidec.jpg" alt="Logo OS CID" class="logo">
+            <img src="https://osicdec.com/portafolio/udelistmo.jpg" alt="Logo Universidad Del Istmo" class="logo">
+        </div>
+        <h1>Universidad Del Istmo</h1>
+        <h2>Licenciatura en Ingeniería en Ciberseguridad</h2>
+    </header>
+
+    <div class="container">
+
+        <section>
+            <h2 class="section-title">Hoja de Presentación</h2>
+            <div class="presentation-grid">
+                <div class="presentation-item"><strong>Materia:</strong> Diseño de Arquitecturas de Seguridad I-VIRT-2026-2-AGO-[2-A]</div>
+                <div class="presentation-item"><strong>Profesor:</strong> Abelardo Alexis Suira Abrego</div>
+                <div class="presentation-item"><strong>Estudiante:</strong> Rafael Martín González Mojica</div>
+                <div class="presentation-item"><strong>Año / Fecha:</strong> 2026</div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Introducción</h2>
+            <p>La gobernanza de la seguridad de la información constituye el pilar estratégico y estructural fundamental sobre el cual las organizaciones modernas edifican la defensa integral de sus activos críticos, tanto digitales como físicos. Tradicionalmente, en las etapas iniciales de la informática o en entornos de baja complejidad, la seguridad se ha percibido de forma reduccionista y simplista, limitándose a la implementación reactiva de herramientas tecnológicas aisladas, tales como soluciones antivirus perimetrales, cortafuegos básicos o el establecimiento de contraseñas estáticas en equipos individuales. Sin embargo, al trasladar este escenario operacional a un entorno corporativo real donde convergen cientos de estaciones de trabajo, servidores distribuidos, infraestructuras en la nube, flujos masivos de datos y, sobre todo, un ecosistema diverso de personas, procesos y procedimientos internos— la gestión de la seguridad de la información evoluciona hacia un desafío considerablemente complejo que no puede resolverse con soluciones improvisadas.</p>
+            <p>Es precisamente ante esta magnitud operativa que surge la necesidad ineludible de implementar sistemas de gestión formales. La gobernanza de la seguridad no busca obstaculizar las operaciones del negocio, sino proporcionar el marco de dirección, las asignaciones claras de roles, responsabilidades y el compromiso explícito de la alta dirección necesarios para proteger la información contra amenazas cada vez más sofisticadas. Establecer directrices de gobernanza basadas en normas y estándares internacionales permite a las organizaciones transitar de un modelo defensivo intuitivo a un enfoque proactivo y estructurado, alineando de manera armónica los objetivos tecnológicos con la misión corporativa, garantizando la continuidad de las operaciones frente a contingencias y salvaguardando la confianza de clientes, socios y partes interesadas.</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">Mapa Conceptual: Gobernanza y Seguridad de la Información</h2>
+            
+            <div class="map-banner">
+                <img src="https://osicdec.com/portafolio/gobernanza.jpg" alt="Diagrama de Gobernanza de la Seguridad">
+            </div>
+
+            <div class="map-container">
+                <ul class="tree">
+                    <li class="root-node">
+                        <span>Gobernanza y Seguridad de la Información</span>
+                        <ul>
+                            <li>
+                                <span>1. Marcos Regulatorios y Normas de Referencia</span>
+                                <ul>
+                                    <li><span>ISO 27001 (SGSI, Ciclo PDCA, Mejora Continua)</span></li>
+                                    <li><span>NIST Cybersecurity Framework (Identificar, Proteger, Detectar, Responder, Recuperar)</span></li>
+                                    <li><span>GDPR (Principios de Privacidad, Derechos y Obligaciones)</span></li>
+                                    <li><span>COBIT 5 / 2019 (Dominios de Gobernanza y Habilitadores)</span></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <span>2. Políticas y Procedimientos de Seguridad</span>
+                                <ul>
+                                    <li><span>IAM y Control de Identidad (MFA, RBAC, Menor Privilegio)</span></li>
+                                    <li><span>Protección de Datos (Clasificación, Cifrado, Backups y DRP)</span></li>
+                                    <li><span>Gestión de Incidentes (CSIRT, Fases de Respuesta y Contención)</span></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <span>3. Gestión de Riesgos</span>
+                                <ul>
+                                    <li><span>Identificación de Activos y Amenazas</span></li>
+                                    <li><span>Análisis Cualitativo y Cuantitativo</span></li>
+                                    <li><span>Tratamiento (Mitigación, Transferencia, Aceptación, Evitación)</span></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <span>4. Sistemas de Control de Seguridad</span>
+                                <ul>
+                                    <li><span>Preventivos (Administrativos, Técnicos, Físicos)</span></li>
+                                    <li><span>Detectivos (SIEM, Auditorías, Monitoreo)</span></li>
+                                    <li><span>Correctivos (Restauración, Parches, Planes de Respuesta)</span></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <span>5. Cumplimiento y Auditoría</span>
+                                <ul>
+                                    <li><span>Certificaciones (ISO 27001, SOC 2, PCI DSS)</span></li>
+                                    <li><span>Auditorías Internas y Externas</span></li>
+                                    <li><span>Reportes de Cumplimiento y KPIs</span></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Conclusión</h2>
+            <p>La correcta articulación y alineación coherente entre los principios fundamentales de la seguridad de la información la Tríada CID conformada por la confidencialidad, la integridad y la disponibilidad, las políticas organizacionales internas y los marcos normativos internacionales (tales como la norma ISO/IEC 27001, NIST SP 800-53 o COBIT 2019) representan un requisito indispensable y crítico para diseñar, desplegar y mantener una arquitectura de seguridad resiliente en cualquier organización, independientemente de su tamaño o sector económico. La evidencia analizada demuestra que la seguridad de la información no puede ni debe concebirse como un evento aislado, un apartado temporal o una tarea puramente técnica delegada exclusivamente al departamento de sistemas; por el contrario, requiere un enfoque holístico que involucre de forma transversal a toda la estructura corporativa, desde los niveles operativos hasta la gerencia ejecutiva.</p>
+            <p>Asimismo, los marcos de gestión de seguridad evidencian que el éxito de estos proyectos no radica en la imposición de controles rígidos y estandarizados ajenos a la realidad de la empresa, sino en la adopción de un proceso dinámico de mejora continua sustentado en el ciclo PDCA (Planificar, Hacer, Verificar y Actuar) y en una gestión de riesgos rigurosa. Esto permite a las entidades identificar vulnerabilidades, dimensionar amenazas reales y aplicar controles proporcionales a su contexto operativo. En definitiva, una sólida gobernanza de la seguridad de la información transforma la protección de datos en una ventaja competitiva sostenible, asegurando que las organizaciones no solo cumplan con las exigencias del entorno regulatorio actual, sino que también preserven su estabilidad, reputación y capacidad de adaptación frente al panorama cambiante de las amenazas cibernéticas.</p>
+        </section>
+
+        <section>
+            <h2 class="section-title">Referencias Bibliográficas</h2>
+            <ul>
+                <li>Quanti Media Group. (2021, 4 de noviembre). <em>¿Qué es la norma ISO 27001? | Quanti Lightboard Series</em> [Archivo de video]. YouTube. <a href="https://www.youtube.com/watch?v=iZNUDnf7QgQ" target="_blank">https://www.youtube.com/watch?v=iZNUDnf7QgQ</a></li>
+            </ul>
+        </section>
+
+        <section style="text-align: center;">
+            <h2 class="section-title" style="text-align: center;">Explora Más Contenido y Servicios</h2>
+            <p>Conéctate a través de nuestras plataformas digitales o descubre nuestros servicios profesionales de desarrollo web y ciberseguridad.</p>
+            
+            <div class="cta-container">
+                <a href="https://oscidec.com/blog" class="btn btn-blog" target="_blank">Ver Blog Completo</a>
+                <a href="https://oscidec.com/servicios/diseno-web" class="btn btn-service" target="_blank">Servicios de Diseño Web</a>
+                <a href="https://t.me/Ciberseguridadpa/1" class="btn btn-telegram" target="_blank">Canal Telegram</a>
+                <a href="https://discord.gg/xPa6zSpTq" class="btn btn-discord" target="_blank">Comunidad Discord</a>
+                <a href="https://whatsapp.com/channel/0029Vb8j8LM8vd1QW4LnFq3Y" class="btn btn-whatsapp" target="_blank">Canal WhatsApp</a>
+                <a href="https://wa.me/50767600882" class="btn btn-whatsapp" target="_blank">WhatsApp Directo (+507 6760-0882)</a>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Rafael Martín González Mojica - Licenciatura en Ingeniería en Ciberseguridad.</p>
+        <p>Contacto: <a href="mailto:contacto@oscidec.com">contacto@oscidec.com</a></p>
+    </footer>
+
+</body>
+</html>
